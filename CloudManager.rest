@@ -24,7 +24,3 @@ Modules
 * :ref:`na_cloudmanager_nss_account <ansible_collections.netapp.cloudmanager.na_cloudmanager_nss_account_module>` -- NetApp Cloud Manager nss account.
 * :ref:`na_cloudmanager_volume <ansible_collections.netapp.cloudmanager.na_cloudmanager_volume_module>` -- NetApp Cloud Manager volume.
 
-
-.. seealso::
-
-    List of :ref:`collections <list_of_collections>` with docs hosted here.
