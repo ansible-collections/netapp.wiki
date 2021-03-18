@@ -7,8 +7,6 @@ Netapp.Cloudmanager
 
 Collection version 21.3.0
 
-.. toctree::
-    :maxdepth: 1
 
 Plugin Index
 ------------
