@@ -1,4 +1,4 @@
-:orphan:
+
 
 .. _plugins_in_netapp.cloudmanager:
 
