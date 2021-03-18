@@ -1,0 +1,235 @@
+.. Document meta
+
+:orphan:
+
+.. Anchors
+
+.. _ansible_collections.netapp.um_info.na_um_list_svms_module:
+
+.. Anchors: short name for ansible.builtin
+
+.. Anchors: aliases
+
+
+
+.. Title
+
+netapp.um_info.na_um_list_svms -- NetApp Unified Manager list svms.
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. Collection note
+
+.. note::
+    This plugin is part of the `netapp.um_info collection <https://galaxy.ansible.com/netapp/um_info>`_ (version 20.6.0).
+
+    To install it use: :code:`ansible-galaxy collection install netapp.um_info`.
+
+    To use it in a playbook, specify: :code:`netapp.um_info.na_um_list_svms`.
+
+.. version_added
+
+.. versionadded:: 20.5.0 of netapp.um_info
+
+.. contents::
+   :local:
+   :depth: 1
+
+.. Deprecated
+
+
+Synopsis
+--------
+
+.. Description
+
+- List SVMs on AIQUM/OCUM.
+
+
+.. Aliases
+
+
+.. Requirements
+
+Requirements
+------------
+The below requirements are needed on the host that executes this module.
+
+- A AIQUM/OCUM 9.7 system.
+- Ansible 2.9
+
+
+.. Options
+
+Parameters
+----------
+
+.. raw:: html
+
+    <table  border=0 cellpadding=0 class="documentation-table">
+        <tr>
+            <th colspan="1">Parameter</th>
+            <th>Choices/<font color="blue">Defaults</font></th>
+                        <th width="100%">Comments</th>
+        </tr>
+                    <tr>
+                                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-hostname"></div>
+                    <b>hostname</b>
+                    <a class="ansibleOptionLink" href="#parameter-hostname" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The hostname or IP address of the Unified Manager instance.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-http_port"></div>
+                    <b>http_port</b>
+                    <a class="ansibleOptionLink" href="#parameter-http_port" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">integer</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Override the default port (443) with this port</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-password"></div>
+                    <b>password</b>
+                    <a class="ansibleOptionLink" href="#parameter-password" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Password for the specified user.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-username"></div>
+                    <b>username</b>
+                    <a class="ansibleOptionLink" href="#parameter-username" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>username of the Unified Manager instance.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-validate_certs"></div>
+                    <b>validate_certs</b>
+                    <a class="ansibleOptionLink" href="#parameter-validate_certs" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                                                                    <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li>no</li>
+                                                                                                                                                                                                <li><div style="color: blue"><b>yes</b>&nbsp;&larr;</div></li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>If set to <code>False</code>, the SSL certificates will not be validated.</div>
+                                            <div>This should only set to <code>False</code> used on personally controlled sites using self-signed certificates.</div>
+                                                        </td>
+            </tr>
+                        </table>
+    <br/>
+
+.. Notes
+
+Notes
+-----
+
+.. note::
+   - The modules prefixed with na\\_um are built to support the AIQUM/OCUM 9.7 platform.
+
+.. Seealso
+
+
+.. Examples
+
+Examples
+--------
+
+.. code-block:: yaml+jinja
+
+    
+    - name: List SVMs
+      na_um_list_svms:
+        hostname: "{{ hostname }}"
+        username: "{{ username }}"
+        password: "{{ password }}"
+
+
+
+
+.. Facts
+
+
+.. Return values
+
+Return Values
+-------------
+Common return values are documented :ref:`here <common_return_values>`, the following are the fields unique to this module:
+
+.. raw:: html
+
+    <table border=0 cellpadding=0 class="documentation-table">
+        <tr>
+            <th colspan="1">Key</th>
+            <th>Returned</th>
+            <th width="100%">Description</th>
+        </tr>
+                    <tr>
+                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="return-records"></div>
+                    <b>records</b>
+                    <a class="ansibleOptionLink" href="#return-records" title="Permalink to this return value"></a>
+                    <div style="font-size: small">
+                      <span style="color: purple">list</span>
+                       / <span style="color: purple">elements=string</span>                    </div>
+                                    </td>
+                <td>always</td>
+                <td>
+                                            <div>Returns list of SVMs information</div>
+                                        <br/>
+                                            <div style="font-size: smaller"><b>Sample:</b></div>
+                                                <div style="font-size: smaller; color: blue; word-wrap: break-word; word-break: break-all;">[{&#x27;_links&#x27;: {&#x27;self&#x27;: {&#x27;href&#x27;: &#x27;...&#x27;}}, &#x27;aggregates&#x27;: [{&#x27;_links&#x27;: {&#x27;self&#x27;: {&#x27;href&#x27;: &#x27;...&#x27;}}, &#x27;key&#x27;: &#x27;...&#x27;, &#x27;name&#x27;: &#x27;...&#x27;, &#x27;uuid&#x27;: &#x27;...&#x27;}], &#x27;cifs&#x27;: {&#x27;ad_domain&#x27;: {&#x27;fqdn&#x27;: &#x27;...&#x27;}, &#x27;enabled&#x27;: &#x27;...&#x27;, &#x27;name&#x27;: &#x27;...&#x27;}, &#x27;cluster&#x27;: {&#x27;_links&#x27;: {&#x27;self&#x27;: {&#x27;href&#x27;: &#x27;...&#x27;}}, &#x27;key&#x27;: &#x27;...&#x27;, &#x27;name&#x27;: &#x27;...&#x27;, &#x27;uuid&#x27;: &#x27;...&#x27;}, &#x27;dns&#x27;: &#x27;...&#x27;, &#x27;fcp&#x27;: {&#x27;enabled&#x27;: &#x27;...&#x27;}, &#x27;ipspace&#x27;: {&#x27;_links&#x27;: {}, &#x27;key&#x27;: &#x27;...&#x27;, &#x27;name&#x27;: &#x27;...&#x27;, &#x27;uuid&#x27;: &#x27;...&#x27;}, &#x27;iscsi&#x27;: {&#x27;enabled&#x27;: &#x27;...&#x27;}, &#x27;key&#x27;: &#x27;...&#x27;, &#x27;language&#x27;: &#x27;...&#x27;, &#x27;ldap&#x27;: {&#x27;enabled&#x27;: &#x27;...&#x27;}, &#x27;name&#x27;: &#x27;...&#x27;, &#x27;nfs&#x27;: {&#x27;enabled&#x27;: &#x27;...&#x27;}, &#x27;nis&#x27;: {&#x27;domain&#x27;: &#x27;...&#x27;, &#x27;enabled&#x27;: &#x27;...&#x27;, &#x27;servers&#x27;: &#x27;...&#x27;}, &#x27;nvme&#x27;: {&#x27;enabled&#x27;: &#x27;...&#x27;}, &#x27;snapshot_policy&#x27;: {&#x27;_links&#x27;: {}, &#x27;key&#x27;: &#x27;...&#x27;, &#x27;name&#x27;: &#x27;...&#x27;, &#x27;uuid&#x27;: &#x27;...&#x27;}, &#x27;state&#x27;: &#x27;...&#x27;, &#x27;subtype&#x27;: &#x27;default&#x27;, &#x27;uuid&#x27;: &#x27;...&#x27;}]</div>
+                                    </td>
+            </tr>
+                        </table>
+    <br/><br/>
+
+..  Status (Presently only deprecated)
+
+
+.. Authors
+
+Authors
+~~~~~~~
+
+- NetApp Ansible Team (@carchi8py) <ng-ansibleteam@netapp.com>
+
+
+
+.. Parsing errors
+
