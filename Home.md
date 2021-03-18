@@ -19,3 +19,8 @@
 ## StorageGrid
 * [StorageGrid Docs](https://docs.ansible.com/ansible/2.10/collections/netapp_eseries/santricity/index.html#plugins-in-netapp-eseries-santricity)
 ## Um Info
+* [na_um_list_aggregates](na_um_list_aggregates)
+* [na_um_list_clusters](na_um_list_clusters)
+* [na_um_list_nodes](na_um_list_nodes)
+* [na_um_list_svms](na_um_list_svms)
+* [na_um_list_volumes](na_um_list_volumes)
