@@ -1,6 +1,10 @@
 ## AWS
 * [AWS docs](https://docs.ansible.com/ansible/2.10/collections/netapp/aws/index.html#plugins-in-netapp-aws)
 ## Azure
+* [azure_rm_netapp_account](azure_rm_netapp_account)
+* [azure_rm_netapp_capacity_pool](azure_rm_netapp_capacity_pool)
+* [azure_rm_netapp_snapshot](azure_rm_netapp_snapshot)
+* [azure_rm_netapp_volume](azure_rm_netapp_volume)
 ## Cloud Manager 
 * [na_cloudmanager_aggregate](na_cloudmanager_aggregate)
 * [na_cloudmanager_cifs_server](na_cloudmanager_cifs_server)
