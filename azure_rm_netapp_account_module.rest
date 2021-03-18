@@ -1,0 +1,522 @@
+.. Document meta
+
+:orphan:
+
+.. Anchors
+
+.. _ansible_collections.netapp.azure.azure_rm_netapp_account_module:
+
+.. Anchors: short name for ansible.builtin
+
+.. Anchors: aliases
+
+
+
+.. Title
+
+netapp.azure.azure_rm_netapp_account -- Manage NetApp Azure Files Account
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. Collection note
+
+.. note::
+    This plugin is part of the `netapp.azure collection <https://galaxy.ansible.com/netapp/azure>`_ (version 21.3.0).
+
+    To install it use: :code:`ansible-galaxy collection install netapp.azure`.
+
+    To use it in a playbook, specify: :code:`netapp.azure.azure_rm_netapp_account`.
+
+.. version_added
+
+.. versionadded:: 19.10.0 of netapp.azure
+
+.. contents::
+   :local:
+   :depth: 1
+
+.. Deprecated
+
+
+Synopsis
+--------
+
+.. Description
+
+- Create and delete NetApp Azure account. Provide the Resource group name for the NetApp account to be created.
+
+
+.. Aliases
+
+
+.. Requirements
+
+Requirements
+------------
+The below requirements are needed on the host that executes this module.
+
+- python >= 2.7
+- azure >= 2.0.0
+- Python azure-mgmt. Install using 'pip install azure-mgmt'
+- Python azure-mgmt-netapp. Install using 'pip install azure-mgmt-netapp'
+- For authentication with Azure NetApp log in before you run your tasks or playbook with ``az login``.
+
+
+.. Options
+
+Parameters
+----------
+
+.. raw:: html
+
+    <table  border=0 cellpadding=0 class="documentation-table">
+        <tr>
+            <th colspan="2">Parameter</th>
+            <th>Choices/<font color="blue">Defaults</font></th>
+                        <th width="100%">Comments</th>
+        </tr>
+                    <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories"></div>
+                    <b>active_directories</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">list</span>
+                         / <span style="color: purple">elements=dictionary</span>                                            </div>
+                                          <div style="font-style: italic; font-size: small; color: darkgreen">
+                        added in 21.2.0 of netapp.azure
+                      </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>list of active directory dictionaries.</div>
+                                            <div>The list is currently limited to a single active directory (ANF or Azure limit of one AD per subscription).</div>
+                                                        </td>
+            </tr>
+                                        <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/active_directory_id"></div>
+                    <b>active_directory_id</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/active_directory_id" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>not used for create.  Not needed for join.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/ad_name"></div>
+                    <b>ad_name</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/ad_name" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                          <div style="font-style: italic; font-size: small; color: darkgreen">
+                        added in 21.3.0 of netapp.azure
+                      </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Name of the active directory machine.  Used only while creating kerberos volume.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/aes_encryption"></div>
+                    <b>aes_encryption</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/aes_encryption" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                        <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li>no</li>
+                                                                                                                                                                                                <li>yes</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>If enabled, AES encryption will be enabled for SMB communication.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/dns"></div>
+                    <b>dns</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/dns" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">list</span>
+                         / <span style="color: purple">elements=string</span>                                            </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>list of DNS addresses.  Required for create or join.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/domain"></div>
+                    <b>domain</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/domain" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Fully Qualified Active Directory DNS Domain Name.  Required for create or join.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/kdc_ip"></div>
+                    <b>kdc_ip</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/kdc_ip" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                          <div style="font-style: italic; font-size: small; color: darkgreen">
+                        added in 21.3.0 of netapp.azure
+                      </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>kdc server IP addresses for the active directory machine.  Used only while creating kerberos volume.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/ldap_signing"></div>
+                    <b>ldap_signing</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/ldap_signing" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                        <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li>no</li>
+                                                                                                                                                                                                <li>yes</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Specifies whether or not the LDAP traffic needs to be signed.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/organizational_unit"></div>
+                    <b>organizational_unit</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/organizational_unit" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>LDAP Path for the Organization Unit where SMB Server machine accounts will be created (i.e. OU=SecondLevel,OU=FirstLevel).</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/password"></div>
+                    <b>password</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/password" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>see username.  If password is present, the module is not idempotent, as we cannot check the current value.  Required for create or join.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/server_root_ca_certificate"></div>
+                    <b>server_root_ca_certificate</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/server_root_ca_certificate" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                          <div style="font-style: italic; font-size: small; color: darkgreen">
+                        added in 21.3.0 of netapp.azure
+                      </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>When LDAP over SSL/TLS is enabled, the LDAP client is required to have base64 encoded Active Directory Certificate Service&#x27;s self-signed root CA certificate, this optional parameter is used only for dual protocol with LDAP user-mapping volumes.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/site"></div>
+                    <b>site</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/site" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The Active Directory site the service will limit Domain Controller discovery to.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/smb_server_name"></div>
+                    <b>smb_server_name</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/smb_server_name" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Prefix for creating the SMB server&#x27;s computer account name in the Active Directory domain.  Required for create or join.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-active_directories/username"></div>
+                    <b>username</b>
+                    <a class="ansibleOptionLink" href="#parameter-active_directories/username" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Credentials that have permissions to create SMB server machine account in the AD domain.  Required for create or join.</div>
+                                                        </td>
+            </tr>
+                    
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-debug"></div>
+                    <b>debug</b>
+                    <a class="ansibleOptionLink" href="#parameter-debug" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                                                                    <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>no</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>yes</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>output details about current account if it exists.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-location"></div>
+                    <b>location</b>
+                    <a class="ansibleOptionLink" href="#parameter-location" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Resource location.</div>
+                                            <div>Required for create.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-name"></div>
+                    <b>name</b>
+                    <a class="ansibleOptionLink" href="#parameter-name" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The name of the NetApp account.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-resource_group"></div>
+                    <b>resource_group</b>
+                    <a class="ansibleOptionLink" href="#parameter-resource_group" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Name of the resource group.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-state"></div>
+                    <b>state</b>
+                    <a class="ansibleOptionLink" href="#parameter-state" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li>absent</li>
+                                                                                                                                                                                                <li><div style="color: blue"><b>present</b>&nbsp;&larr;</div></li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>State <code>present</code> will check that the NetApp account exists with the requested configuration.</div>
+                                            <div>State <code>absent</code> will delete the NetApp account.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-tags"></div>
+                    <b>tags</b>
+                    <a class="ansibleOptionLink" href="#parameter-tags" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">dictionary</span>
+                                                                    </div>
+                                          <div style="font-style: italic; font-size: small; color: darkgreen">
+                        added in 20.5.0 of netapp.azure
+                      </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>name/value pairs that enable you to categorize resources.</div>
+                                            <div>view consolidated billing by applying the same tag to multiple resources and resource groups.</div>
+                                            <div>Tag names are case-insensitive and tag values are case-sensitive.</div>
+                                                        </td>
+            </tr>
+                        </table>
+    <br/>
+
+.. Notes
+
+Notes
+-----
+
+.. note::
+   - The modules prefixed with azure_rm_netapp are built to support the Cloud Volume Services for Azure NetApp Files.
+
+.. Seealso
+
+See Also
+--------
+
+.. seealso::
+
+   `Sign in with Azure CLI <https://docs.microsoft.com/en-us/cli/azure/authenticate-azure-cli?view=azure-cli-latest>`_
+       How to authenticate using the ``az login`` command.
+
+.. Examples
+
+Examples
+--------
+
+.. code-block:: yaml+jinja
+
+    
+
+    - name: Create NetApp Azure Account
+      azure_rm_netapp_account:
+        resource_group: myResourceGroup
+        name: testaccount
+        location: eastus
+        tags: {'abc': 'xyz', 'cba': 'zyx'}
+
+    - name: Modify Azure NetApp account (Join AD)
+      azure_rm_netapp_account:
+        resource_group: myResourceGroup
+        name: testaccount
+        location: eastus
+        active_directories:
+          - site: ln
+            dns: 10.10.10.10
+            domain: domain.com
+            smb_server_name: dummy
+            password: xxxxxx
+            username: laurentn
+
+    - name: Delete NetApp Azure Account
+      azure_rm_netapp_account:
+        state: absent
+        resource_group: myResourceGroup
+        name: testaccount
+        location: eastus
+
+    - name: Create Azure NetApp account (with AD)
+      azure_rm_netapp_account:
+        resource_group: laurentngroupnodash
+        name: tests-netapp11
+        location: eastus
+        tags:
+          creator: laurentn
+          use: Ansible
+        active_directories:
+          - site: ln
+            dns: 10.10.10.10
+            domain: domain.com
+            smb_server_name: dummy
+            password: xxxxxx
+            username: laurentn
+
+
+
+
+.. Facts
+
+
+.. Return values
+
+
+..  Status (Presently only deprecated)
+
+
+.. Authors
+
+Authors
+~~~~~~~
+
+- NetApp Ansible Team (@carchi8py) <ng-ansibleteam@netapp.com>
+
+
+
+.. Parsing errors
+
