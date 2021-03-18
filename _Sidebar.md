@@ -3,6 +3,11 @@ AWS
 
 Azure
 
+* [azure_rm_netapp_account](azure_rm_netapp_account)
+* [azure_rm_netapp_capacity_pool](azure_rm_netapp_capacity_pool)
+* [azure_rm_netapp_snapshot](azure_rm_netapp_snapshot)
+* [azure_rm_netapp_volume](azure_rm_netapp_volume)
+
 Cloud Manager 
 
 * [na_cloudmanager_aggregate](na_cloudmanager_aggregate)
