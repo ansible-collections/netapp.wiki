@@ -14,13 +14,13 @@
 
 .. Title
 
-netapp.cloudmanager.na_cloudmanager_cvo_aws -- NetApp Cloud Manager CVO for AWS.
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+netapp.cloudmanager.na_cloudmanager_cvo_aws -- NetApp Cloud Manager CVO for AWS
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. Collection note
 
 .. note::
-    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.3.0).
+    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.4.0).
 
     To install it use: :code:`ansible-galaxy collection install netapp.cloudmanager`.
 
@@ -147,7 +147,7 @@ Parameters
                                                                                     </ul>
                                                                             </td>
                                                                 <td>
-                                            <div>Whether to enable data tiering for the first data aggregate</div>
+                                            <div>Whether to enable data tiering for the first data aggregate.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -163,7 +163,7 @@ Parameters
                                                                                                                                                             </td>
                                                                 <td>
                                             <div>The client ID of the Cloud Manager Connector.</div>
-                                            <div>You can find the ID from the Connector tab on [https://cloudmanager.netapp.com].</div>
+                                            <div>You can find the ID from the Connector tab on <a href='https://cloudmanager.netapp.com'>https://cloudmanager.netapp.com</a>.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -393,7 +393,7 @@ Parameters
                                                                                     </ul>
                                                                             </td>
                                                                 <td>
-                                            <div>The EC2 instance tenancy</div>
+                                            <div>The EC2 instance tenancy.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -410,9 +410,9 @@ Parameters
                                     </td>
                                                                 <td>
                                             <div>The instance type to use, which depends on the license type.</div>
-                                            <div>Explore [&#x27;m5.xlarge&#x27;]</div>
-                                            <div>Standard [&#x27;m5.2xlarge&#x27;,&#x27;r5.xlarge&#x27;]</div>
-                                            <div>Premium [&#x27;m5.4xlarge&#x27;,&#x27;r5.2xlarge&#x27;,&#x27;c4.8xlarge&#x27;]</div>
+                                            <div>Explore [&#x27;m5.xlarge&#x27;].</div>
+                                            <div>Standard [&#x27;m5.2xlarge&#x27;,&#x27;r5.xlarge&#x27;].</div>
+                                            <div>Premium [&#x27;m5.4xlarge&#x27;,&#x27;r5.2xlarge&#x27;,&#x27;c4.8xlarge&#x27;].</div>
                                             <div>For more supported instance types, refer to Cloud Volumes ONTAP Release Notes.</div>
                                                         </td>
             </tr>
@@ -428,7 +428,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>Provisioned IOPS. Required only when provider_volume_type is &#x27;io1&#x27;</div>
+                                            <div>Provisioned IOPS. Required only when provider_volume_type is &#x27;io1&#x27;.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -488,8 +488,8 @@ Parameters
                                                                             </td>
                                                                 <td>
                                             <div>The type of license to use.</div>
-                                            <div>For single node [&#x27;cot-explore-paygo&#x27;,&#x27;cot-standard-paygo&#x27;, &#x27;cot-premium-paygo&#x27;, &#x27;cot-premium-byol&#x27;]</div>
-                                            <div>For HA [&#x27;ha-cot-explore-paygo&#x27;,&#x27;ha-cot-standard-paygo&#x27;,&#x27;ha-cot-premium-paygo&#x27;,&#x27;ha-cot-premium-byol&#x27;]</div>
+                                            <div>For single node [&#x27;cot-explore-paygo&#x27;,&#x27;cot-standard-paygo&#x27;, &#x27;cot-premium-paygo&#x27;, &#x27;cot-premium-byol&#x27;].</div>
+                                            <div>For HA [&#x27;ha-cot-explore-paygo&#x27;,&#x27;ha-cot-standard-paygo&#x27;,&#x27;ha-cot-premium-paygo&#x27;,&#x27;ha-cot-premium-byol&#x27;].</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -508,7 +508,7 @@ Parameters
                                                                                     </ul>
                                                                             </td>
                                                                 <td>
-                                            <div>bool option to assign public IP.</div>
+                                            <div>Boolean option to assign public IP.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -599,7 +599,7 @@ Parameters
                                                                                                                                                             </td>
                                                                 <td>
                                             <div>The NetApp Support Site account ID to use with this Cloud Volumes ONTAP system.</div>
-                                            <div>If the license type is BYOL and an NSS account isn&#x27;t provided, Cloud Manager tries to use the first existing NSS account.</div>
+                                            <div>If the license type is BYOL and an NSS account is not provided, Cloud Manager tries to use the first existing NSS account.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -615,7 +615,7 @@ Parameters
                                                                                                                                                                     <b>Default:</b><br/><div style="color: blue">"latest"</div>
                                     </td>
                                                                 <td>
-                                            <div>The required ONTAP version. Ignored if &#x27;use_latest_version&#x27; is set to true</div>
+                                            <div>The required ONTAP version. Ignored if &#x27;use_latest_version&#x27; is set to true.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -824,7 +824,7 @@ Parameters
                                                                                     </ul>
                                                                             </td>
                                                                 <td>
-                                            <div>The tiering level when &#x27;capacity_tier&#x27; is set to &#x27;S3&#x27;</div>
+                                            <div>The tiering level when &#x27;capacity_tier&#x27; is set to &#x27;S3&#x27;.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -859,7 +859,7 @@ Parameters
                                                                                                                                                             </td>
                                                                 <td>
                                             <div>The VPC ID where the working environment will be created.</div>
-                                            <div>If this argument isn&#x27;t provided, the VPC will be calculated by using the provided subnet ID.</div>
+                                            <div>If this argument is not provided, the VPC will be calculated by using the provided subnet ID.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -876,7 +876,7 @@ Parameters
                                                                 <td>
                                             <div>The ID of the Cloud Manager workspace where you want to deploy Cloud Volumes ONTAP.</div>
                                             <div>If not provided, Cloud Manager uses the first workspace.</div>
-                                            <div>You can find the ID from the Workspace tab on [https://cloudmanager.netapp.com].</div>
+                                            <div>You can find the ID from the Workspace tab on <a href='https://cloudmanager.netapp.com'>https://cloudmanager.netapp.com</a>.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -904,6 +904,7 @@ Notes
 -----
 
 .. note::
+   - Support check_mode.
    - The modules prefixed with cloudmanager\_netapp are built to Manage AWS/GCP/Azure CLOUDMANAGER.
 
 .. Seealso
@@ -917,8 +918,8 @@ Examples
 .. code-block:: yaml+jinja
 
     
-    - name: create NetApp Cloud Manager CVO for AWS single
-      na_cloudmanager_cvo_aws:
+    - name: Create NetApp Cloud Manager CVO for AWS single
+      netapp.cloudmanager.na_cloudmanager_cvo_aws:
         state: present
         refresh_token: "{{ xxxxxxxxxxxxxxx }}"
         name: TerraformCVO
@@ -932,8 +933,8 @@ Examples
             {tag_key: abc,
             tag_value: a123}]
 
-    - name: create NetApp Cloud Manager CVO for AWS HA
-      na_cloudmanager_cvo_aws:
+    - name: Create NetApp Cloud Manager CVO for AWS HA
+      netapp.cloudmanager.na_cloudmanager_cvo_aws:
         state: present
         refresh_token: "{{ xxxxxxxxxxxxxxx }}"
         name: TerraformCVO
@@ -958,8 +959,8 @@ Examples
         svm_floating_ip: 2.1.1.4
         route_table_ids: [rt-1,rt-2]
 
-    - name: delete NetApp Cloud Manager cvo for AWS
-      na_cloudmanager_cvo_aws:
+    - name: Delete NetApp Cloud Manager cvo for AWS
+      netapp.cloudmanager.na_cloudmanager_cvo_aws:
         state: absent
         name: ansible
         region: us-west-1
