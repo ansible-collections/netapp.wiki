@@ -14,13 +14,13 @@
 
 .. Title
 
-netapp.cloudmanager.na_cloudmanager_connector_aws -- NetApp Cloud Manager connector for AWS.
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+netapp.cloudmanager.na_cloudmanager_connector_aws -- NetApp Cloud Manager connector for AWS
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. Collection note
 
 .. note::
-    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.3.0).
+    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.4.0).
 
     To install it use: :code:`ansible-galaxy collection install netapp.cloudmanager`.
 
@@ -373,7 +373,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>The IDs of the security groups for the instance, multiple security groups can be provided seperated by &#x27;,&#x27;.</div>
+                                            <div>The IDs of the security groups for the instance, multiple security groups can be provided separated by &#x27;,&#x27;.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -419,6 +419,7 @@ Notes
 -----
 
 .. note::
+   - Support check_mode.
    - The modules prefixed with cloudmanager\_netapp are built to Manage AWS/GCP/Azure CLOUDMANAGER.
 
 .. Seealso
@@ -432,8 +433,8 @@ Examples
 .. code-block:: yaml+jinja
 
     
-    - name: create NetApp Cloud Manager connector for AWS
-      na_cloudmanager_connector_aws:
+    - name: Create NetApp Cloud Manager connector for AWS
+      netapp.cloudmanager.na_cloudmanager_connector_aws:
         state: present
         refresh_token: "{{ xxxxxxxxxxxxxxx }}"
         name: bsuhas_ansible_occm
@@ -452,8 +453,8 @@ Examples
             {tag_key: abc,
             tag_value: a123}]
 
-    - name: delete NetApp Cloud Manager connector for AWS
-      na_cloudmanager_connector_aws:
+    - name: Delete NetApp Cloud Manager connector for AWS
+      netapp.cloudmanager.na_cloudmanager_connector_aws:
         state: absent
         name: ansible
         region: us-west-1
