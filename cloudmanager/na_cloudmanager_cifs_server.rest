@@ -14,13 +14,13 @@
 
 .. Title
 
-netapp.cloudmanager.na_cloudmanager_cifs_server -- NetApp Cloud Manager cifs server.
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+netapp.cloudmanager.na_cloudmanager_cifs_server -- NetApp Cloud Manager cifs server
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. Collection note
 
 .. note::
-    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.3.0).
+    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.4.0).
 
     To install it use: :code:`ansible-galaxy collection install netapp.cloudmanager`.
 
@@ -306,6 +306,7 @@ Notes
 -----
 
 .. note::
+   - Support check_mode.
    - The modules prefixed with cloudmanager\_netapp are built to Manage AWS/GCP/Azure CLOUDMANAGER.
 
 .. Seealso
@@ -319,19 +320,19 @@ Examples
 .. code-block:: yaml+jinja
 
     
-        - name: create cifs server with working_environment_id
-          na_cloudmanager_cifs_server:
-            state: present
-            working_environment_id: VsaWorkingEnvironment-abcdefgh
-            client_id: your_client_id
-            refresh_token: your_refresh_token
-            domain: example.com
-            username: admin
-            password: pass
-            dns_domain: example.com
-            ip_addresses: ["1.0.0.0"]
-            netbios: cvoname
-            organizational_unit: CN=Computers
+    - name: Create cifs server with working_environment_id
+      netapp.cloudmanager.na_cloudmanager_cifs_server:
+        state: present
+        working_environment_id: VsaWorkingEnvironment-abcdefgh
+        client_id: your_client_id
+        refresh_token: your_refresh_token
+        domain: example.com
+        username: admin
+        password: pass
+        dns_domain: example.com
+        ip_addresses: ["1.0.0.0"]
+        netbios: cvoname
+        organizational_unit: CN=Computers
 
 
 
