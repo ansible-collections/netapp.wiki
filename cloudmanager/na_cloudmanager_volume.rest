@@ -14,13 +14,13 @@
 
 .. Title
 
-netapp.cloudmanager.na_cloudmanager_volume -- NetApp Cloud Manager volume.
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+netapp.cloudmanager.na_cloudmanager_volume -- NetApp Cloud Manager volume
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. Collection note
 
 .. note::
-    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.3.0).
+    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.4.0).
 
     To install it use: :code:`ansible-galaxy collection install netapp.cloudmanager`.
 
@@ -84,7 +84,7 @@ Parameters
                                                                 <td>
                                             <div>The volume&#x27;s capacity tier for tiering cold data to object storage.</div>
                                             <div>The default values for each cloud provider are as follows. Amazon as &#x27;S3&#x27;, Azure as &#x27;Blob&#x27;, GCP as &#x27;cloudStorage&#x27;.</div>
-                                            <div>If &#x27;NONE&#x27;, the capacity tier won&#x27;t be set on volume creation.</div>
+                                            <div>If &#x27;NONE&#x27;, the capacity tier will not be set on volume creation.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -174,7 +174,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>Custom export policy list of IPs. (NFS protocol parameters)</div>
+                                            <div>Custom export policy list of IPs (NFS protocol parameters).</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -189,7 +189,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>Export policy protocol. (NFS protocol parameters)</div>
+                                            <div>Export policy protocol (NFS protocol parameters).</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -204,7 +204,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>The export policy type. (NFS protocol parameters)</div>
+                                            <div>The export policy type (NFS protocol parameters).</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -219,7 +219,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>List of igroups. (iSCSI protocol parameters)</div>
+                                            <div>List of igroups (iSCSI protocol parameters).</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -234,7 +234,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>Set of attributes of Initiators. (iSCSI protocol parameters)</div>
+                                            <div>Set of attributes of Initiators (iSCSI protocol parameters).</div>
                                                         </td>
             </tr>
                                         <tr>
@@ -312,7 +312,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>Operating system. (iSCSI protocol parameters)</div>
+                                            <div>Operating system (iSCSI protocol parameters).</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -327,7 +327,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>CIFS share permission type. (CIFS protocol parameters)</div>
+                                            <div>CIFS share permission type (CIFS protocol parameters).</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -345,7 +345,7 @@ Parameters
                                             <div>The underlying cloud provider volume type.</div>
                                             <div>For AWS is [&quot;gp2&quot;, &quot;io1&quot;, &quot;st1&quot;, &quot;sc1&quot;].</div>
                                             <div>For Azure is [&#x27;Premium_LRS&#x27;,&#x27;Standard_LRS&#x27;,&#x27;StandardSSD_LRS&#x27;].</div>
-                                            <div>For GCP is [&#x27;pd-ssd&#x27;,&#x27;pd-standard&#x27;]</div>
+                                            <div>For GCP is [&#x27;pd-ssd&#x27;,&#x27;pd-standard&#x27;].</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -375,7 +375,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>Share name. (CIFS protocol parameters)</div>
+                                            <div>Share name (CIFS protocol parameters).</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -457,7 +457,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>The name of the SVM. The default SVM name is used, if a name isn&#x27;t provided.</div>
+                                            <div>The name of the SVM. The default SVM name is used, if a name is not provided.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -493,7 +493,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>List of users with the permission. (CIFS protocol parameters)</div>
+                                            <div>List of users with the permission (CIFS protocol parameters).</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -555,6 +555,7 @@ Notes
 -----
 
 .. note::
+   - Support check_mode.
    - The modules prefixed with cloudmanager\_netapp are built to Manage AWS/GCP/Azure CLOUDMANAGER.
 
 .. Seealso
@@ -568,29 +569,29 @@ Examples
 .. code-block:: yaml+jinja
 
     
-        - name: create nfs volume with working_environment_name
-          na_cloudmanager_volume:
-            state: present
-            name: test_vol
-            size: 15
-            size_unit: GB
-            working_environment_name: working_environment_1
-            client_id: client_id
-            refresh_token: refresh_token
-            svm_name: svm_1
-            snapshot_policy_name: default
-            export_policy_type: custom
-            export_policy_ip: ["10.0.0.1/16"]
-            export_policy_nfs_version: ["nfs3","nfs4"]
+    - name: Create nfs volume with working_environment_name
+      netapp.cloudmanager.na_cloudmanager_volume:
+        state: present
+        name: test_vol
+        size: 15
+        size_unit: GB
+        working_environment_name: working_environment_1
+        client_id: client_id
+        refresh_token: refresh_token
+        svm_name: svm_1
+        snapshot_policy_name: default
+        export_policy_type: custom
+        export_policy_ip: ["10.0.0.1/16"]
+        export_policy_nfs_version: ["nfs3","nfs4"]
 
-        - name: delete volume
-          na_cloudmanager_volume:
-            state: absent
-            name: test_vol
-            working_environment_name: working_environment_1
-            client_id: client_id
-            refresh_token: refresh_token
-            svm_name: svm_1
+    - name: Delete volume
+      netapp.cloudmanager.na_cloudmanager_volume:
+        state: absent
+        name: test_vol
+        working_environment_name: working_environment_1
+        client_id: client_id
+        refresh_token: refresh_token
+        svm_name: svm_1
 
 
 
