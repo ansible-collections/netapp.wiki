@@ -1,0 +1,804 @@
+.. Document meta
+
+:orphan:
+
+.. Anchors
+
+.. _ansible_collections.netapp.cloudmanager.na_cloudmanager_cvo_azure_module:
+
+.. Anchors: short name for ansible.builtin
+
+.. Anchors: aliases
+
+
+
+.. Title
+
+netapp.cloudmanager.na_cloudmanager_cvo_azure -- NetApp Cloud Manager CVO/working environment in single or HA mode for Azure.
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. Collection note
+
+.. note::
+    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.4.0).
+
+    To install it use: :code:`ansible-galaxy collection install netapp.cloudmanager`.
+
+    To use it in a playbook, specify: :code:`netapp.cloudmanager.na_cloudmanager_cvo_azure`.
+
+.. version_added
+
+.. versionadded:: 21.4.0 of netapp.cloudmanager
+
+.. contents::
+   :local:
+   :depth: 1
+
+.. Deprecated
+
+
+Synopsis
+--------
+
+.. Description
+
+- Create or delete Cloud Manager CVO/working environment in single or HA mode for Azure.
+
+
+.. Aliases
+
+
+.. Requirements
+
+
+.. Options
+
+Parameters
+----------
+
+.. raw:: html
+
+    <table  border=0 cellpadding=0 class="documentation-table">
+        <tr>
+            <th colspan="2">Parameter</th>
+            <th>Choices/<font color="blue">Defaults</font></th>
+                        <th width="100%">Comments</th>
+        </tr>
+                    <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-allow_deploy_in_existing_rg"></div>
+                    <b>allow_deploy_in_existing_rg</b>
+                    <a class="ansibleOptionLink" href="#parameter-allow_deploy_in_existing_rg" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                                                                    <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>no</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>yes</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Indicates if to allow creation in existing resource group</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-azure_tag"></div>
+                    <b>azure_tag</b>
+                    <a class="ansibleOptionLink" href="#parameter-azure_tag" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">list</span>
+                         / <span style="color: purple">elements=dictionary</span>                                            </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>Additional tags for the AZURE CVO working environment.</div>
+                                                        </td>
+            </tr>
+                                        <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-azure_tag/tag_key"></div>
+                    <b>tag_key</b>
+                    <a class="ansibleOptionLink" href="#parameter-azure_tag/tag_key" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The key of the tag.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                    <td class="elbow-placeholder"></td>
+                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-azure_tag/tag_value"></div>
+                    <b>tag_value</b>
+                    <a class="ansibleOptionLink" href="#parameter-azure_tag/tag_value" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The tag value.</div>
+                                                        </td>
+            </tr>
+                    
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-backup_volumes_to_cbs"></div>
+                    <b>backup_volumes_to_cbs</b>
+                    <a class="ansibleOptionLink" href="#parameter-backup_volumes_to_cbs" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                                                                    <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>no</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>yes</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Automatically enable back up of all volumes to S3.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-capacity_tier"></div>
+                    <b>capacity_tier</b>
+                    <a class="ansibleOptionLink" href="#parameter-capacity_tier" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>Blob</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>NONE</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Whether to enable data tiering for the first data aggregate</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-cidr"></div>
+                    <b>cidr</b>
+                    <a class="ansibleOptionLink" href="#parameter-cidr" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The CIDR of the VNET.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-client_id"></div>
+                    <b>client_id</b>
+                    <a class="ansibleOptionLink" href="#parameter-client_id" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The client ID of the Cloud Manager Connector.</div>
+                                            <div>You can find the ID from the Connector tab on [https://cloudmanager.netapp.com].</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-cloud_provider_account"></div>
+                    <b>cloud_provider_account</b>
+                    <a class="ansibleOptionLink" href="#parameter-cloud_provider_account" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The cloud provider credentials id to use when deploying the Cloud Volumes ONTAP system.</div>
+                                            <div>You can find the ID in Cloud Manager from the Settings &gt; Credentials page.</div>
+                                            <div>If not specified, Cloud Manager uses the instance profile of the Connector.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-data_encryption_type"></div>
+                    <b>data_encryption_type</b>
+                    <a class="ansibleOptionLink" href="#parameter-data_encryption_type" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>AZURE</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>NONE</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>The type of encryption to use for the working environment.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-disk_size"></div>
+                    <b>disk_size</b>
+                    <a class="ansibleOptionLink" href="#parameter-disk_size" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">integer</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                    <b>Default:</b><br/><div style="color: blue">1</div>
+                                    </td>
+                                                                <td>
+                                            <div>Azure volume size for the first data aggregate.</div>
+                                            <div>For GB, the value can be [100, 500].</div>
+                                            <div>For TB, the value can be [1,2,4,8,16].</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-disk_size_unit"></div>
+                    <b>disk_size_unit</b>
+                    <a class="ansibleOptionLink" href="#parameter-disk_size_unit" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li>GB</li>
+                                                                                                                                                                                                <li><div style="color: blue"><b>TB</b>&nbsp;&larr;</div></li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>The unit for disk size.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-enable_compliance"></div>
+                    <b>enable_compliance</b>
+                    <a class="ansibleOptionLink" href="#parameter-enable_compliance" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                                                                    <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>no</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>yes</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Enable the Cloud Compliance service on the working environment.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-enable_monitoring"></div>
+                    <b>enable_monitoring</b>
+                    <a class="ansibleOptionLink" href="#parameter-enable_monitoring" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                                                                    <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>no</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>yes</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Enable the Monitoring service on the working environment.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-instance_type"></div>
+                    <b>instance_type</b>
+                    <a class="ansibleOptionLink" href="#parameter-instance_type" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                    <b>Default:</b><br/><div style="color: blue">"Standard_DS4_v2"</div>
+                                    </td>
+                                                                <td>
+                                            <div>The type of instance to use, which depends on the license type you chose.</div>
+                                            <div>Explore [&#x27;Standard_DS3_v2&#x27;]</div>
+                                            <div>Standard [&#x27;Standard_DS4_v2, Standard_DS13_v2,Standard_L8s_v2&#x27;]</div>
+                                            <div>Premium [&#x27;Standard_DS5_v2&#x27;, &#x27;Standard_DS14_v2&#x27;]</div>
+                                            <div>For more supported instance types, refer to Cloud Volumes ONTAP Release Notes.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-is_ha"></div>
+                    <b>is_ha</b>
+                    <a class="ansibleOptionLink" href="#parameter-is_ha" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                                                                    <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>no</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>yes</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Indicate whether the working environment is an HA pair or not.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-license_type"></div>
+                    <b>license_type</b>
+                    <a class="ansibleOptionLink" href="#parameter-license_type" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>azure-cot-standard-paygo</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>azure-cot-premium-paygo</li>
+                                                                                                                                                                                                <li>azure-cot-premium-byol</li>
+                                                                                                                                                                                                <li>azure-cot-explore-paygo</li>
+                                                                                                                                                                                                <li>azure-ha-cot-standard-paygo</li>
+                                                                                                                                                                                                <li>azure-ha-cot-premium-paygo</li>
+                                                                                                                                                                                                <li>azure-ha-cot-premium-byol</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>The type of license to use.</div>
+                                            <div>For single node [&#x27;azure-cot-explore-paygo&#x27;, &#x27;azure-cot-standard-paygo&#x27;, &#x27;azure-cot-premium-paygo&#x27;, &#x27;azure-cot-premium-byol&#x27;]</div>
+                                            <div>For HA [&#x27;azure-ha-cot-standard-paygo&#x27;, &#x27;azure-ha-cot-premium-paygo&#x27;, &#x27;azure-ha-cot-premium-byol&#x27;]</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-location"></div>
+                    <b>location</b>
+                    <a class="ansibleOptionLink" href="#parameter-location" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The location where the working environment will be created.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-name"></div>
+                    <b>name</b>
+                    <a class="ansibleOptionLink" href="#parameter-name" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The name of the Cloud Manager CVO for AZURE to manage.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-nss_account"></div>
+                    <b>nss_account</b>
+                    <a class="ansibleOptionLink" href="#parameter-nss_account" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The NetApp Support Site account ID to use with this Cloud Volumes ONTAP system.</div>
+                                            <div>If the license type is BYOL and an NSS account isn&#x27;t provided, Cloud Manager tries to use the first existing NSS account.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-ontap_version"></div>
+                    <b>ontap_version</b>
+                    <a class="ansibleOptionLink" href="#parameter-ontap_version" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                    <b>Default:</b><br/><div style="color: blue">"latest"</div>
+                                    </td>
+                                                                <td>
+                                            <div>The required ONTAP version. Ignored if &#x27;use_latest_version&#x27; is set to true</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-platform_serial_number_node1"></div>
+                    <b>platform_serial_number_node1</b>
+                    <a class="ansibleOptionLink" href="#parameter-platform_serial_number_node1" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>For HA BYOL, the serial number for the first node.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-platform_serial_number_node2"></div>
+                    <b>platform_serial_number_node2</b>
+                    <a class="ansibleOptionLink" href="#parameter-platform_serial_number_node2" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>For HA BYOL, the serial number for the second node.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-refresh_token"></div>
+                    <b>refresh_token</b>
+                    <a class="ansibleOptionLink" href="#parameter-refresh_token" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The refresh token for NetApp Cloud Manager API operations.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-resource_group"></div>
+                    <b>resource_group</b>
+                    <a class="ansibleOptionLink" href="#parameter-resource_group" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The resource_group where Cloud Volumes ONTAP will be created.</div>
+                                            <div>If not provided, Cloud Manager generates the resource group name (name of the working environment/CVO with suffix &#x27;-rg&#x27;).</div>
+                                            <div>If the resource group does not exist, it is created.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-security_group_id"></div>
+                    <b>security_group_id</b>
+                    <a class="ansibleOptionLink" href="#parameter-security_group_id" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The ID of the security group for the working environment. If not provided, Cloud Manager creates the security group.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-serial_number"></div>
+                    <b>serial_number</b>
+                    <a class="ansibleOptionLink" href="#parameter-serial_number" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The serial number for the cluster</div>
+                                            <div>Required when using one of these, &#x27;azure-cot-premium-byol&#x27; or &#x27;azure-ha-cot-premium-byol&#x27;</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-state"></div>
+                    <b>state</b>
+                    <a class="ansibleOptionLink" href="#parameter-state" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>present</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>absent</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Whether the specified Cloud Manager CVO for AZURE should exist or not.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-storage_type"></div>
+                    <b>storage_type</b>
+                    <a class="ansibleOptionLink" href="#parameter-storage_type" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>Premium_LRS</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>Standard_LRS</li>
+                                                                                                                                                                                                <li>StandardSSD_LRS</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>The type of storage for the first data aggregate.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-subnet_id"></div>
+                    <b>subnet_id</b>
+                    <a class="ansibleOptionLink" href="#parameter-subnet_id" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The name of the subnet for the Cloud Volumes ONTAP system.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-subscription_id"></div>
+                    <b>subscription_id</b>
+                    <a class="ansibleOptionLink" href="#parameter-subscription_id" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The ID of the Azure subscription.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-svm_password"></div>
+                    <b>svm_password</b>
+                    <a class="ansibleOptionLink" href="#parameter-svm_password" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The admin password for Cloud Volumes ONTAP.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-tier_level"></div>
+                    <b>tier_level</b>
+                    <a class="ansibleOptionLink" href="#parameter-tier_level" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li><div style="color: blue"><b>normal</b>&nbsp;&larr;</div></li>
+                                                                                                                                                                                                <li>cool</li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>If capacity_tier is Blob, this argument indicates the tiering level.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-use_latest_version"></div>
+                    <b>use_latest_version</b>
+                    <a class="ansibleOptionLink" href="#parameter-use_latest_version" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">boolean</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                                                                    <ul style="margin: 0; padding: 0"><b>Choices:</b>
+                                                                                                                                                                <li>no</li>
+                                                                                                                                                                                                <li><div style="color: blue"><b>yes</b>&nbsp;&larr;</div></li>
+                                                                                    </ul>
+                                                                            </td>
+                                                                <td>
+                                            <div>Indicates whether to use the latest available ONTAP version.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-vnet_id"></div>
+                    <b>vnet_id</b>
+                    <a class="ansibleOptionLink" href="#parameter-vnet_id" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The name of the virtual network.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-vnet_resource_group"></div>
+                    <b>vnet_resource_group</b>
+                    <a class="ansibleOptionLink" href="#parameter-vnet_resource_group" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The resource group in Azure associated to the virtual network.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-workspace_id"></div>
+                    <b>workspace_id</b>
+                    <a class="ansibleOptionLink" href="#parameter-workspace_id" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The ID of the Cloud Manager workspace where you want to deploy Cloud Volumes ONTAP.</div>
+                                            <div>If not provided, Cloud Manager uses the first workspace.</div>
+                                            <div>You can find the ID from the Workspace tab on [https://cloudmanager.netapp.com].</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="2">
+                    <div class="ansibleOptionAnchor" id="parameter-writing_speed_state"></div>
+                    <b>writing_speed_state</b>
+                    <a class="ansibleOptionLink" href="#parameter-writing_speed_state" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The write speed setting for Cloud Volumes ONTAP [&#x27;NORMAL&#x27;,&#x27;HIGH&#x27;].</div>
+                                            <div>This argument is not relevant for HA pairs.</div>
+                                                        </td>
+            </tr>
+                        </table>
+    <br/>
+
+.. Notes
+
+Notes
+-----
+
+.. note::
+   - The modules prefixed with cloudmanager\_netapp are built to Manage AWS/GCP/Azure CLOUDMANAGER.
+
+.. Seealso
+
+
+.. Examples
+
+Examples
+--------
+
+.. code-block:: yaml+jinja
+
+    
+    - name: create NetApp Cloud Manager CVO for Azure single
+      netapp.cloudmanager.na_cloudmanager_cvo_azure:
+        state: present
+        refresh_token: "{{ xxxxxxxxxxxxxxx }}"
+        name: TerraformCVO
+        location: westus
+        subnet_id: subnet-xxxxxxx
+        vnet_id: vnetxxxxxxxx
+        svm_password: P@assword!
+        client_id: "{{ xxxxxxxxxxxxxxx }}"
+        writing_speed_state: NORMAL
+        azure_tag: [
+            {tag_key: abc,
+            tag_value: a123}]
+
+    - name: create NetApp Cloud Manager CVO for Azure HA
+      netapp.cloudmanager.na_cloudmanager_cvo_azure:
+        state: present
+        refresh_token: "{{ xxxxxxxxxxxxxxx }}"
+        name: TerraformCVO
+        location: westus
+        subnet_id: subnet-xxxxxxx
+        vnet_id: vnetxxxxxxxx
+        svm_password: P@assword!
+        client_id: "{{ xxxxxxxxxxxxxxx }}"
+        writing_speed_state: NORMAL
+        azure_tag: [
+            {tag_key: abc,
+            tag_value: a123}]
+        is_ha: true
+
+    - name: delete NetApp Cloud Manager cvo for Azure
+      netapp.cloudmanager.na_cloudmanager_cvo_azure:
+        state: absent
+        name: ansible
+        location: westus
+        subnet_id: subnet-xxxxxxx
+        vnet_id: vnetxxxxxxxx
+        svm_password: P@assword!
+        client_id: "{{ xxxxxxxxxxxxxxx }}"
+
+
+
+
+.. Facts
+
+
+.. Return values
+
+
+..  Status (Presently only deprecated)
+
+
+.. Authors
+
+Authors
+~~~~~~~
+
+- NetApp Ansible Team (@carchi8py) <ng-ansibleteam@netapp.com>
+
+
+
+.. Parsing errors
+
