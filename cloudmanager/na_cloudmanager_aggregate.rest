@@ -14,13 +14,13 @@
 
 .. Title
 
-netapp.cloudmanager.na_cloudmanager_aggregate -- NetApp Cloud Manager Aggregate.
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+netapp.cloudmanager.na_cloudmanager_aggregate -- NetApp Cloud Manager Aggregate
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 .. Collection note
 
 .. note::
-    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.3.0).
+    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.4.0).
 
     To install it use: :code:`ansible-galaxy collection install netapp.cloudmanager`.
 
@@ -83,7 +83,7 @@ Parameters
                                                                             </td>
                                                                 <td>
                                             <div>The aggregate&#x27;s capacity tier for tiering cold data to object storage.</div>
-                                            <div>If the value is NONE, the capacity_tier won&#x27;t be set on aggregate creation.</div>
+                                            <div>If the value is NONE, the capacity_tier will not be set on aggregate creation.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -132,7 +132,7 @@ Parameters
                                                                                     </ul>
                                                                             </td>
                                                                 <td>
-                                            <div>The disk size unit [&#x27;GB&#x27; or &#x27;TB&#x27;]. The default is &#x27;TB&#x27;</div>
+                                            <div>The disk size unit [&#x27;GB&#x27; or &#x27;TB&#x27;]. The default is &#x27;TB&#x27;.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -162,7 +162,7 @@ Parameters
                                 <td>
                                                                                                                                                             </td>
                                                                 <td>
-                                            <div>Provisioned IOPS. Needed only when providerVolumeType is &quot;io1&quot;</div>
+                                            <div>Provisioned IOPS. Needed only when providerVolumeType is &quot;io1&quot;.</div>
                                                         </td>
             </tr>
                                 <tr>
@@ -283,6 +283,7 @@ Notes
 -----
 
 .. note::
+   - Support check_mode.
    - The modules prefixed with cloudmanager\_netapp are built to Manage AWS/GCP/Azure CLOUDMANAGER.
 
 .. Seealso
@@ -296,22 +297,22 @@ Examples
 .. code-block:: yaml+jinja
 
     
-       - name: Create Aggregate
-         na_cloudmanager_aggregate:
-           state: present
-           name: AnsibleAggregate
-           working_environment_name: testAWS
-           client_id: "{{ client_id }}"
-           number_of_disks: 2
-           refresh_token: xxx
+    - name: Create Aggregate
+      netapp.cloudmanager.na_cloudmanager_aggregate:
+        state: present
+        name: AnsibleAggregate
+        working_environment_name: testAWS
+        client_id: "{{ client_id }}"
+        number_of_disks: 2
+        refresh_token: xxx
 
-       - name: Delete Volume
-         na_cloudmanager_aggregate:
-           state: absent
-           name: AnsibleAggregate
-           working_environment_name: testAWS
-           client_id: Nw4Q2O1kdnLtvhwegGalFnodEHUfPJWh
-           refresh_token: xxx
+    - name: Delete Volume
+      netapp.cloudmanager.na_cloudmanager_aggregate:
+        state: absent
+        name: AnsibleAggregate
+        working_environment_name: testAWS
+        client_id: "{{ client_id }}"
+        refresh_token: xxx
 
 
 
@@ -344,8 +345,10 @@ Common return values are documented :ref:`here <common_return_values>`, the foll
                                     </td>
                 <td>success</td>
                 <td>
-                                            <div>Success message</div>
+                                            <div>Success message.</div>
                                         <br/>
+                                            <div style="font-size: smaller"><b>Sample:</b></div>
+                                                <div style="font-size: smaller; color: blue; word-wrap: break-word; word-break: break-all;">Aggregate Created</div>
                                     </td>
             </tr>
                         </table>
