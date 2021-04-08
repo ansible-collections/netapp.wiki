@@ -1,0 +1,209 @@
+.. Document meta
+
+:orphan:
+
+.. Anchors
+
+.. _ansible_collections.netapp.cloudmanager.na_cloudmanager_info_module:
+
+.. Anchors: short name for ansible.builtin
+
+.. Anchors: aliases
+
+
+
+.. Title
+
+netapp.cloudmanager.na_cloudmanager_info -- NetApp Cloud Manager info
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+.. Collection note
+
+.. note::
+    This plugin is part of the `netapp.cloudmanager collection <https://galaxy.ansible.com/netapp/cloudmanager>`_ (version 21.4.0).
+
+    To install it use: :code:`ansible-galaxy collection install netapp.cloudmanager`.
+
+    To use it in a playbook, specify: :code:`netapp.cloudmanager.na_cloudmanager_info`.
+
+.. version_added
+
+.. versionadded:: 21.4.0 of netapp.cloudmanager
+
+.. contents::
+   :local:
+   :depth: 1
+
+.. Deprecated
+
+
+Synopsis
+--------
+
+.. Description
+
+- This module allows you to gather various information about cloudmanager using REST APIs.
+
+
+.. Aliases
+
+
+.. Requirements
+
+
+.. Options
+
+Parameters
+----------
+
+.. raw:: html
+
+    <table  border=0 cellpadding=0 class="documentation-table">
+        <tr>
+            <th colspan="1">Parameter</th>
+            <th>Choices/<font color="blue">Defaults</font></th>
+                        <th width="100%">Comments</th>
+        </tr>
+                    <tr>
+                                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-client_id"></div>
+                    <b>client_id</b>
+                    <a class="ansibleOptionLink" href="#parameter-client_id" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The client ID of the Cloud Manager Connector.</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-gather_subsets"></div>
+                    <b>gather_subsets</b>
+                    <a class="ansibleOptionLink" href="#parameter-gather_subsets" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">list</span>
+                         / <span style="color: purple">elements=string</span>                                            </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                                    <b>Default:</b><br/><div style="color: blue">"all"</div>
+                                    </td>
+                                                                <td>
+                                            <div>When supplied, this argument will restrict the information collected to a given subset.</div>
+                                            <div>Possible values for this argument include</div>
+                                            <div>working_environments_info</div>
+                                            <div>aggregates_info</div>
+                                            <div>accounts_info</div>
+                                                        </td>
+            </tr>
+                                <tr>
+                                                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="parameter-refresh_token"></div>
+                    <b>refresh_token</b>
+                    <a class="ansibleOptionLink" href="#parameter-refresh_token" title="Permalink to this option"></a>
+                    <div style="font-size: small">
+                        <span style="color: purple">string</span>
+                                                 / <span style="color: red">required</span>                    </div>
+                                                        </td>
+                                <td>
+                                                                                                                                                            </td>
+                                                                <td>
+                                            <div>The refresh token for NetApp Cloud Manager API operations.</div>
+                                                        </td>
+            </tr>
+                        </table>
+    <br/>
+
+.. Notes
+
+Notes
+-----
+
+.. note::
+   - Not support check_mode
+   - The modules prefixed with cloudmanager\_netapp are built to Manage AWS/GCP/Azure CLOUDMANAGER.
+
+.. Seealso
+
+
+.. Examples
+
+Examples
+--------
+
+.. code-block:: yaml+jinja
+
+    
+    - name: Get all available subsets
+      netapp.cloudmanager.na_cloudmanager_info:
+        client_id: "{{ client_id }}"
+        refresh_token: "{{ refresh_token }}"
+        gather_subsets:
+          - all
+
+    - name: Collect data for cloud manager with indicated subsets
+      netapp.cloudmanager.na_cloudmanager_info:
+        client_id: "{{ client_id }}"
+        refresh_token: "{{ refresh_token }}"
+        gather_subsets:
+          - aggregates_info
+          - working_environments_info
+
+
+
+
+.. Facts
+
+
+.. Return values
+
+Return Values
+-------------
+Common return values are documented :ref:`here <common_return_values>`, the following are the fields unique to this module:
+
+.. raw:: html
+
+    <table border=0 cellpadding=0 class="documentation-table">
+        <tr>
+            <th colspan="1">Key</th>
+            <th>Returned</th>
+            <th width="100%">Description</th>
+        </tr>
+                    <tr>
+                                <td colspan="1">
+                    <div class="ansibleOptionAnchor" id="return-info"></div>
+                    <b>info</b>
+                    <a class="ansibleOptionLink" href="#return-info" title="Permalink to this return value"></a>
+                    <div style="font-size: small">
+                      <span style="color: purple">dictionary</span>
+                                          </div>
+                                    </td>
+                <td>success</td>
+                <td>
+                                            <div>a dictionary of collected subsets</div>
+                                            <div>each subset if in JSON format</div>
+                                        <br/>
+                                            <div style="font-size: smaller"><b>Sample:</b></div>
+                                                <div style="font-size: smaller; color: blue; word-wrap: break-word; word-break: break-all;">{ &quot;info&quot;: { &quot;working_environments_info&quot;: [ { &quot;azureVsaWorkingEnvironments&quot;: [], &quot;gcpVsaWorkingEnvironments&quot;: [], &quot;onPremWorkingEnvironments&quot;: [], &quot;vsaWorkingEnvironments&quot;: [ { &quot;actionsRequired&quot;: null, &quot;activeActions&quot;: null, &quot;awsProperties&quot;: null, &quot;capacityFeatures&quot;: null, &quot;cbsProperties&quot;: null, &quot;cloudProviderName&quot;: &quot;Amazon&quot;, &quot;cloudSyncProperties&quot;: null, &quot;clusterProperties&quot;: null, &quot;complianceProperties&quot;: null, &quot;creatorUserEmail&quot;: &quot;samlp|NetAppSAML|test_user&quot;, &quot;cronJobSchedules&quot;: null, &quot;encryptionProperties&quot;: null, &quot;fpolicyProperties&quot;: null, &quot;haProperties&quot;: null, &quot;interClusterLifs&quot;: null, &quot;isHA&quot;: false, &quot;k8sProperties&quot;: null, &quot;monitoringProperties&quot;: null, &quot;name&quot;: &quot;testAWS&quot;, &quot;ontapClusterProperties&quot;: null, &quot;publicId&quot;: &quot;VsaWorkingEnvironment-3txYJOsX&quot;, &quot;replicationProperties&quot;: null, &quot;reservedSize&quot;: null, &quot;saasProperties&quot;: null, &quot;schedules&quot;: null, &quot;snapshotPolicies&quot;: null, &quot;status&quot;: null, &quot;supportRegistrationInformation&quot;: [], &quot;supportRegistrationProperties&quot;: null, &quot;supportedFeatures&quot;: null, &quot;svmName&quot;: &quot;svm_testAWS&quot;, &quot;svms&quot;: null, &quot;tenantId&quot;: &quot;Tenant-2345&quot;, &quot;workingEnvironmentType&quot;: &quot;VSA&quot; } ] }, null ] } }</div>
+                                    </td>
+            </tr>
+                        </table>
+    <br/><br/>
+
+..  Status (Presently only deprecated)
+
+
+.. Authors
+
+Authors
+~~~~~~~
+
+- NetApp Ansible Team (@carchi8py) <ng-ansibleteam@netapp.com>
+
+
+
+.. Parsing errors
+
